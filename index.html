@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>White Steam - Transparent Render</title>
+    <style>
+        /* FULL TRANSPARENT BACKGROUND */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* STEAM ONLY - No cup, no saucer, no handle */
+        .steam-container {
+            position: relative;
+            width: 200px;
+            height: 250px;
+            background: transparent;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        /* Individual Steam Wisps */
+        .steam {
+            position: absolute;
+            bottom: 0;
+            width: 14px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            filter: blur(5px);
+            opacity: 0;
+            animation: rise 2.8s infinite ease-out;
+        }
+
+        /* Steam 1 - Left */
+        .steam:nth-child(1) {
+            left: 10px;
+            height: 35px;
+            animation-delay: 0s;
+            width: 10px;
+        }
+        /* Steam 2 - Center Left */
+        .steam:nth-child(2) {
+            left: 30%;
+            transform: translateX(-50%);
+            height: 50px;
+            animation-delay: 0.6s;
+            width: 16px;
+        }
+        /* Steam 3 - Center */
+        .steam:nth-child(3) {
+            left: 50%;
+            transform: translateX(-50%);
+            height: 60px;
+            animation-delay: 1.2s;
+            width: 18px;
+        }
+        /* Steam 4 - Center Right */
+        .steam:nth-child(4) {
+            right: 30%;
+            transform: translateX(-50%);
+            height: 45px;
+            animation-delay: 0.3s;
+            width: 14px;
+        }
+        /* Steam 5 - Right */
+        .steam:nth-child(5) {
+            right: 10px;
+            height: 30px;
+            animation-delay: 0.9s;
+            width: 10px;
+        }
+        /* Steam 6 - Extra Left */
+        .steam:nth-child(6) {
+            left: 15%;
+            transform: translateX(-50%);
+            height: 40px;
+            animation-delay: 1.8s;
+            width: 12px;
+        }
+        /* Steam 7 - Extra Right */
+        .steam:nth-child(7) {
+            right: 15%;
+            transform: translateX(-50%);
+            height: 38px;
+            animation-delay: 0.1s;
+            width: 12px;
+        }
+
+        /* Steam Rising Animation */
+        @keyframes rise {
+            0% {
+                transform: translateY(0) scale(1) rotate(0deg);
+                opacity: 0.9;
+            }
+            30% {
+                opacity: 0.7;
+                transform: translateY(-40px) scale(1.5) rotate(8deg);
+            }
+            60% {
+                opacity: 0.4;
+                transform: translateY(-80px) scale(2.2) rotate(-5deg);
+            }
+            100% {
+                transform: translateY(-130px) scale(3) rotate(10deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STEAM ONLY - No cup elements -->
+    <div class="steam-container">
+        <div class="steam"></div>
+        <div class="steam"></div>
+        <div class="steam"></div>
+        <div class="steam"></div>
+        <div class="steam"></div>
+        <div class="steam"></div>
+        <div class="steam"></div>
+    </div>
+
+</body>
+</html>
